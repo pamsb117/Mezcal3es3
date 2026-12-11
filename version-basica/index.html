@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Tours de mezcal artesanal en Santiago Matatlán, Oaxaca.">
+<title>3 Para el ES3 — Tours de Mezcal</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --negro: #0d0c0a;
+    --carbon: #1c1a15;
+    --oro: #c9922a;
+    --crema: #f2e8d0;
+    --gris: #9a907f;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--negro);
+    color: var(--crema);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+  }
+
+  h1, h2 { font-family: "Cormorant Garamond", Georgia, serif; line-height: 1.1; }
+  h2 { font-size: 2.4rem; margin-bottom: 1rem; }
+  h2 span { color: var(--oro); }
+
+  a { color: inherit; }
+
+  .contenedor { max-width: 1000px; margin: 0 auto; padding: 0 1.5rem; }
+  section { padding: 4rem 0; }
+  .alterna { background: var(--carbon); }
+
+  .btn {
+    display: inline-block;
+    background: var(--oro);
+    color: var(--negro);
+    padding: .8rem 1.6rem;
+    border-radius: 4px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .btn:hover { opacity: .9; }
+
+  /* Encabezado */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(13,12,10,.95);
+    border-bottom: 1px solid rgba(201,146,42,.2);
+  }
+  header .contenedor {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: .8rem; padding-bottom: .8rem;
+  }
+  .logo { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.4rem; font-weight: 700; }
+  .logo span { color: var(--oro); }
+  header .btn { padding: .5rem 1rem; font-size: .9rem; }
+
+  /* Portada */
+  .portada {
+    min-height: 80vh;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    background: linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.75)), url("img/hero.jpg") center / cover;
+  }
+  .portada small { color: var(--oro); letter-spacing: .2em; text-transform: uppercase; font-size: .8rem; }
+  .portada h1 { font-size: clamp(3rem, 12vw, 6rem); margin: .5rem 0 1rem; }
+  .portada h1 span { color: var(--oro); }
+  .portada p { font-size: 1.15rem; font-style: italic; max-width: 520px; margin: 0 auto 2rem; opacity: .85; }
+
+  /* Proceso */
+  .pasos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 2rem;
+    list-style: none;
+  }
+  .pasos li {
+    background: var(--carbon);
+    border-left: 3px solid var(--oro);
+    padding: 1.2rem;
+  }
+  .pasos strong { display: block; color: var(--oro); }
+  .pasos li span { color: var(--gris); font-size: .9rem; }
+
+  /* Precios */
+  .precios {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+  .tarjeta {
+    background: var(--negro);
+    border: 1px solid rgba(201,146,42,.25);
+    padding: 2rem;
+    border-radius: 6px;
+  }
+  .tarjeta.destacada { border: 2px solid var(--oro); }
+  .tarjeta h3 { color: var(--oro); text-transform: uppercase; letter-spacing: .1em; font-size: .9rem; }
+  .precio { font-family: "Cormorant Garamond", Georgia, serif; font-size: 2.4rem; font-weight: 700; margin: .5rem 0; }
+  .precio small { display: block; font-size: .95rem; color: var(--gris); font-family: system-ui, sans-serif; font-weight: 400; }
+  .tarjeta ul { margin: 1rem 0 1.5rem 1.2rem; }
+  .tarjeta li { margin-bottom: .4rem; }
+
+  /* Ubicación */
+  .mapa { margin-top: 1.5rem; border: 1px solid rgba(201,146,42,.25); }
+  .mapa iframe { display: block; width: 100%; height: 350px; border: 0; }
+
+  /* Contacto */
+  .contacto { text-align: center; }
+  .contacto p { color: var(--gris); margin-bottom: 1.5rem; }
+
+  footer {
+    text-align: center;
+    padding: 2rem 1.5rem;
+    font-size: .85rem;
+    color: var(--gris);
+    border-top: 1px solid rgba(201,146,42,.15);
+  }
+  footer a { margin: 0 .5rem; color: var(--oro); text-decoration: none; }
+
+  @media (max-width: 700px) {
+    h2 { font-size: 2rem; }
+    .pasos { grid-template-columns: 1fr 1fr; }
+    .precios { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="contenedor">
+    <div class="logo"><span>3</span> Para el ES3</div>
+    <a href="#contacto" class="btn">Reservar</a>
+  </div>
+</header>
+
+<!-- PORTADA -->
+<section class="portada">
+  <div class="contenedor">
+    <small>Santiago Matatlán · Oaxaca</small>
+    <h1>3 Para el <span>ES3</span></h1>
+    <p>"No vendemos tours, vendemos viajes al lugar donde la tierra se convierte en espíritu."</p>
+    <a href="#precios" class="btn">Ver precios</a>
+  </div>
+</section>
+
+<!-- QUIÉNES SOMOS + PROCESO -->
+<section class="alterna" id="recorrido">
+  <div class="contenedor">
+    <h2>Del agave <span>al mezcal</span></h2>
+    <p>Visita un palenque artesanal real con cuatro generaciones de maestros mezcaleros. Conoce el proceso completo y prueba el mezcal donde nace.</p>
+    <ol class="pasos">
+      <li><strong>1. Jima</strong><span>Corte del agave maduro.</span></li>
+      <li><strong>2. Cocción</strong><span>Horneado bajo tierra.</span></li>
+      <li><strong>3. Molienda</strong><span>Triturado con tahona.</span></li>
+      <li><strong>4. Fermentación</strong><span>Natural, sin químicos.</span></li>
+      <li><strong>5. Destilación</strong><span>En cobre o barro.</span></li>
+      <li><strong>6. Cata</strong><span>Degustación con el maestro.</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- PRECIOS -->
+<section id="precios">
+  <div class="contenedor">
+    <h2>Elige tu <span>experiencia</span></h2>
+    <div class="precios">
+      <div class="tarjeta">
+        <h3>Básico</h3>
+        <div class="precio">$800 – $1,000 <small>MXN por persona</small></div>
+        <ul>
+          <li>Recorrido guiado por el palenque</li>
+          <li>Cata guiada con el maestro mezcalero</li>
+          <li>Maridaje con comida local</li>
+        </ul>
+        <a href="#contacto" class="btn">Reservar</a>
+      </div>
+      <div class="tarjeta destacada">
+        <h3>⭐ Premium</h3>
+        <div class="precio">$1,500 – $2,000 <small>MXN por persona</small></div>
+        <ul>
+          <li>Todo lo del tour básico</li>
+          <li>Ritual de bienvenida con copal</li>
+          <li>Degustación privada</li>
+          <li>Botella con tu nombre</li>
+        </ul>
+        <a href="#contacto" class="btn">Reservar</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- UBICACIÓN -->
+<section class="alterna" id="ubicacion">
+  <div class="contenedor">
+    <h2>¿Dónde <span>estamos?</span></h2>
+    <p>Santiago Matatlán, Oaxaca — la Capital Mundial del Mezcal.</p>
+    <div class="mapa">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3818.2949354006673!2d-96.3758931!3d16.861298599999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85c0cb1ecc2fdaa1%3A0xc33b9d904fbc0a87!2sPalenque%20Gracias%20a%20Dios%20Mezcal!5e0!3m2!1ses-419!2smx!4v1780429233454!5m2!1ses-419!2smx" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa del palenque"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="contacto" id="contacto">
+  <div class="contenedor">
+    <h2>¿Listo para <span>visitarnos?</span></h2>
+    <p>Escríbenos y aparta tu lugar. Cupos limitados.</p>
+    <a href="https://wa.me/521XXXXXXXXXX" class="btn">📱 Reservar por WhatsApp</a>
+  </div>
+</section>
+
+<footer>
+  <p>
+    <a href="https://www.instagram.com/3paraeles3mezcal/">Instagram</a>
+    <a href="https://www.tiktok.com">TikTok</a>
+  </p>
+  <p>© 2025 3 Para el ES3 · Santiago Matatlán, Oaxaca</p>
+</footer>
+
+</body>
+</html>
