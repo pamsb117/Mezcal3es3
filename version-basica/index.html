@@ -3,10 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Tours de mezcal artesanal en Santiago Matatlán, Oaxaca.">
-<title>3 Para el ES3 — Tours de Mezcal</title>
-<meta name="claude:search" content="Página web sencilla de una sola sección para un tour de mezcal artesanal. Muestra portada con foto, los seis pasos del proceso, dos paquetes de precios, mapa y botón de WhatsApp para reservar. Estilo oscuro con dorado, tipo landing page.">
-
+<meta name="description" content="3 Para el ES3: mezcal artesanal de Santiago Matatlán, Oaxaca. Espadín, Tobalá, Tepeztate y Cuishe.">
+<title>3 Para el ES3 — Mezcal Artesanal</title>
+<meta name="claude:search" content="Página web sencilla de una marca de mezcal artesanal. Muestra el logo sobre una foto de palenque, una breve historia de la marca, un catálogo de cuatro mezcales con foto de botella y notas de cata, las presentaciones disponibles, ubicación y botón de WhatsApp para hacer pedidos. Estilo oscuro con dorado, tipo landing page o catálogo de producto.">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -16,6 +15,7 @@
     --carbon: #1c1a15;
     --oro: #c9922a;
     --crema: #f2e8d0;
+    --papel: #f4efe4;
     --gris: #9a907f;
   }
 
@@ -28,15 +28,15 @@
     line-height: 1.6;
   }
 
-  h1, h2 { font-family: "Cormorant Garamond", Georgia, serif; line-height: 1.1; }
+  h2, h3 { font-family: "Cormorant Garamond", Georgia, serif; line-height: 1.1; }
   h2 { font-size: 2.4rem; margin-bottom: 1rem; }
   h2 span { color: var(--oro); }
-
-  a { color: inherit; }
 
   .contenedor { max-width: 1000px; margin: 0 auto; padding: 0 1.5rem; }
   section { padding: 4rem 0; }
   .alterna { background: var(--carbon); }
+  .centro { text-align: center; }
+  .suave { color: var(--gris); }
 
   .btn {
     display: inline-block;
@@ -48,6 +48,7 @@
     text-decoration: none;
   }
   .btn:hover { opacity: .9; }
+  .btn.borde { background: transparent; color: var(--crema); border: 1px solid var(--oro); }
 
   /* Encabezado */
   header {
@@ -59,65 +60,74 @@
     display: flex; align-items: center; justify-content: space-between;
     padding-top: .8rem; padding-bottom: .8rem;
   }
-  .logo { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.4rem; font-weight: 700; }
-  .logo span { color: var(--oro); }
+  .logo-texto { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.4rem; font-weight: 700; }
+  .logo-texto span { color: var(--oro); }
   header .btn { padding: .5rem 1rem; font-size: .9rem; }
 
   /* Portada */
   .portada {
-    min-height: 80vh;
+    min-height: 85vh;
     display: flex; align-items: center; justify-content: center;
     text-align: center;
-    background: linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.75)), url("img/hero.jpg") center / cover;
+    background: linear-gradient(rgba(0,0,0,.65), rgba(0,0,0,.8)), url("img/hero.jpg") center / cover;
   }
-  .portada small { color: var(--oro); letter-spacing: .2em; text-transform: uppercase; font-size: .8rem; }
-  .portada h1 { font-size: clamp(3rem, 12vw, 6rem); margin: .5rem 0 1rem; }
-  .portada h1 span { color: var(--oro); }
-  .portada p { font-size: 1.15rem; font-style: italic; max-width: 520px; margin: 0 auto 2rem; opacity: .85; }
+  .portada img { width: min(260px, 60vw); height: auto; margin-bottom: 1.5rem; }
+  .portada p { font-size: 1.15rem; max-width: 520px; margin: 0 auto 2rem; opacity: .9; }
 
-  /* Proceso */
-  .pasos {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
-    margin-top: 2rem;
-    list-style: none;
-  }
-  .pasos li {
-    background: var(--carbon);
-    border-left: 3px solid var(--oro);
-    padding: 1.2rem;
-  }
-  .pasos strong { display: block; color: var(--oro); }
-  .pasos li span { color: var(--gris); font-size: .9rem; }
+  /* Historia */
+  .historia p { font-size: 1.1rem; max-width: 680px; margin: 0 auto; }
+  .historia strong { color: var(--oro); }
 
-  /* Precios */
-  .precios {
+  /* Catálogo */
+  .datos {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem;
+    margin: 1rem 0 2.5rem; list-style: none;
+  }
+  .datos li {
+    border: 1px solid rgba(201,146,42,.35);
+    border-radius: 999px;
+    padding: .3rem .9rem;
+    font-size: .85rem;
+  }
+  .catalogo {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, 1fr);
     gap: 1.5rem;
-    margin-top: 2rem;
   }
-  .tarjeta {
+  .mezcal {
+    display: grid;
+    grid-template-columns: 130px 1fr;
     background: var(--negro);
     border: 1px solid rgba(201,146,42,.25);
-    padding: 2rem;
     border-radius: 6px;
+    overflow: hidden;
   }
-  .tarjeta.destacada { border: 2px solid var(--oro); }
-  .tarjeta h3 { color: var(--oro); text-transform: uppercase; letter-spacing: .1em; font-size: .9rem; }
-  .precio { font-family: "Cormorant Garamond", Georgia, serif; font-size: 2.4rem; font-weight: 700; margin: .5rem 0; }
-  .precio small { display: block; font-size: .95rem; color: var(--gris); font-family: system-ui, sans-serif; font-weight: 400; }
-  .tarjeta ul { margin: 1rem 0 1.5rem 1.2rem; }
-  .tarjeta li { margin-bottom: .4rem; }
+  .mezcal figure {
+    background: var(--papel);
+    display: flex; align-items: center; justify-content: center;
+    padding: 1rem .5rem;
+  }
+  .mezcal figure img { height: 260px; width: auto; max-width: 100%; object-fit: contain; }
+  .mezcal div { padding: 1.3rem; }
+  .mezcal h3 { font-size: 1.8rem; }
+  .agave { color: var(--oro); font-size: .85rem; font-style: italic; margin-bottom: .8rem; }
+  .mezcal p { font-size: .92rem; margin-bottom: .5rem; }
+  .mezcal b { color: var(--oro); font-weight: 600; }
+  .madurez { color: var(--gris); font-size: .85rem; margin-top: .8rem; }
 
-  /* Ubicación */
-  .mapa { margin-top: 1.5rem; border: 1px solid rgba(201,146,42,.25); }
-  .mapa iframe { display: block; width: 100%; height: 350px; border: 0; }
+  /* Presentaciones */
+  .tamanos { display: flex; justify-content: center; gap: 1.5rem; margin: 2rem 0; flex-wrap: wrap; }
+  .tamano {
+    border: 2px solid var(--oro);
+    border-radius: 6px;
+    padding: 1.2rem 2rem;
+    min-width: 160px;
+  }
+  .tamano strong { display: block; font-family: "Cormorant Garamond", Georgia, serif; font-size: 2.4rem; line-height: 1; }
 
-  /* Contacto */
-  .contacto { text-align: center; }
-  .contacto p { color: var(--gris); margin-bottom: 1.5rem; }
+  /* Ubicación y contacto */
+  .acciones { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; }
+  .telefono { font-size: 1.3rem; font-weight: 600; margin-top: 1rem; }
 
   footer {
     text-align: center;
@@ -126,12 +136,16 @@
     color: var(--gris);
     border-top: 1px solid rgba(201,146,42,.15);
   }
-  footer a { margin: 0 .5rem; color: var(--oro); text-decoration: none; }
+  footer a { color: var(--oro); text-decoration: none; }
+  footer p + p { margin-top: .4rem; }
 
-  @media (max-width: 700px) {
+  @media (max-width: 760px) {
     h2 { font-size: 2rem; }
-    .pasos { grid-template-columns: 1fr 1fr; }
-    .precios { grid-template-columns: 1fr; }
+    .catalogo { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 380px) {
+    .mezcal { grid-template-columns: 100px 1fr; }
+    .mezcal figure img { height: 210px; }
   }
 </style>
 </head>
@@ -139,93 +153,120 @@
 
 <header>
   <div class="contenedor">
-    <div class="logo"><span>3</span> Para el ES3</div>
-    <a href="#contacto" class="btn">Reservar</a>
+    <div class="logo-texto"><span>3</span> Para el ES3</div>
+    <a href="#contacto" class="btn">Pedir</a>
   </div>
 </header>
 
 <!-- PORTADA -->
 <section class="portada">
   <div class="contenedor">
-    <small>Santiago Matatlán · Oaxaca</small>
-    <h1>3 Para el <span>ES3</span></h1>
-    <p>"No vendemos tours, vendemos viajes al lugar donde la tierra se convierte en espíritu."</p>
-    <a href="#precios" class="btn">Ver precios</a>
+    <img src="img/logo.webp" alt="Logo de 3 Para el ES3" width="528" height="560">
+    <p>Mezcal artesanal de Santiago Matatlán, Oaxaca.</p>
+    <a href="#mezcales" class="btn">Ver mezcales</a>
   </div>
 </section>
 
-<!-- QUIÉNES SOMOS + PROCESO -->
-<section class="alterna" id="recorrido">
+<!-- HISTORIA -->
+<section class="historia alterna centro">
   <div class="contenedor">
-    <h2>Del agave <span>al mezcal</span></h2>
-    <p>Visita un palenque artesanal real con cuatro generaciones de maestros mezcaleros. Conoce el proceso completo y prueba el mezcal donde nace.</p>
-    <ol class="pasos">
-      <li><strong>1. Jima</strong><span>Corte del agave maduro.</span></li>
-      <li><strong>2. Cocción</strong><span>Horneado bajo tierra.</span></li>
-      <li><strong>3. Molienda</strong><span>Triturado con tahona.</span></li>
-      <li><strong>4. Fermentación</strong><span>Natural, sin químicos.</span></li>
-      <li><strong>5. Destilación</strong><span>En cobre o barro.</span></li>
-      <li><strong>6. Cata</strong><span>Degustación con el maestro.</span></li>
-    </ol>
+    <h2>Tres personas, <span>tres copas</span></h2>
+    <p><strong>3 Para el ES3</strong> es un mezcal artesanal que nace del respeto a la tierra, a las tradiciones y al espíritu festivo de Oaxaca. Su nombre habla de unión, hermandad y celebración: tres personas, tres copas, tres momentos para compartir.</p>
   </div>
 </section>
 
-<!-- PRECIOS -->
-<section id="precios">
+<!-- CATÁLOGO -->
+<section id="mezcales">
   <div class="contenedor">
-    <h2>Elige tu <span>experiencia</span></h2>
-    <div class="precios">
-      <div class="tarjeta">
-        <h3>Básico</h3>
-        <div class="precio">$800 – $1,000 <small>MXN por persona</small></div>
-        <ul>
-          <li>Recorrido guiado por el palenque</li>
-          <li>Cata guiada con el maestro mezcalero</li>
-          <li>Maridaje con comida local</li>
-        </ul>
-        <a href="#contacto" class="btn">Reservar</a>
-      </div>
-      <div class="tarjeta destacada">
-        <h3>⭐ Premium</h3>
-        <div class="precio">$1,500 – $2,000 <small>MXN por persona</small></div>
-        <ul>
-          <li>Todo lo del tour básico</li>
-          <li>Ritual de bienvenida con copal</li>
-          <li>Degustación privada</li>
-          <li>Botella con tu nombre</li>
-        </ul>
-        <a href="#contacto" class="btn">Reservar</a>
-      </div>
+    <div class="centro">
+      <h2>Nuestros <span>mezcales</span></h2>
+      <p class="suave">Todos nuestros mezcales comparten el mismo proceso artesanal:</p>
+      <ul class="datos">
+        <li>Blanco / Joven</li>
+        <li>45% Alc. Vol.</li>
+        <li>Fermentación natural en tina de madera</li>
+        <li>Cocimiento de 4 a 5 días</li>
+        <li>Doble destilación</li>
+      </ul>
+    </div>
+
+    <div class="catalogo">
+      <article class="mezcal">
+        <figure><img src="img/espadin.jpg" alt="Botella de Mezcal Espadín" loading="lazy"></figure>
+        <div>
+          <h3>Espadín</h3>
+          <p class="agave">Agave angustifolia</p>
+          <p><b>Aroma:</b> ahumado suave, agave cocido, cítricos y hierbas frescas.</p>
+          <p><b>Sabor:</b> dulce de agave con ahumado equilibrado, final largo y especiado.</p>
+          <p class="madurez">Madurez del agave: 8 a 10 años</p>
+        </div>
+      </article>
+
+      <article class="mezcal">
+        <figure><img src="img/tobala.jpg" alt="Botella de Mezcal Tobalá" loading="lazy"></figure>
+        <div>
+          <h3>Tobalá</h3>
+          <p class="agave">Agave potatorum</p>
+          <p><b>Aroma:</b> floral intenso, tropical, miel silvestre y tierra húmeda.</p>
+          <p><b>Sabor:</b> dulce y complejo, notas de fruta, ahumado delicado y final mineral.</p>
+          <p class="madurez">Madurez del agave: 12 a 15 años</p>
+        </div>
+      </article>
+
+      <article class="mezcal">
+        <figure><img src="img/tepeztate.jpg" alt="Botella de Mezcal Tepeztate" loading="lazy"></figure>
+        <div>
+          <h3>Tepeztate</h3>
+          <p class="agave">Agave marmorata</p>
+          <p><b>Aroma:</b> herbal intenso, notas verdes, cítricos salvajes y ligero ahumado.</p>
+          <p><b>Sabor:</b> complejo y robusto, pimienta, ahumado suave y final amargo elegante.</p>
+          <p class="madurez">Madurez del agave: 12 a 15 años</p>
+        </div>
+      </article>
+
+      <article class="mezcal">
+        <figure><img src="img/cuishe.jpg" alt="Botella de Mezcal Cuishe" loading="lazy"></figure>
+        <div>
+          <h3>Cuishe</h3>
+          <p class="agave">Agave karwinskii</p>
+          <p><b>Aroma:</b> cítrico fresco, maguey silvestre, hierbas secas y ahumado discreto.</p>
+          <p><b>Sabor:</b> seco y elegante, acidez suave, notas terrosas, ahumado ligero y final limpio.</p>
+          <p class="madurez">Madurez del agave: 12 a 15 años</p>
+        </div>
+      </article>
     </div>
   </div>
 </section>
 
-<!-- UBICACIÓN -->
-<section class="alterna" id="ubicacion">
+<!-- PRESENTACIONES -->
+<section class="alterna centro" id="presentaciones">
   <div class="contenedor">
-    <h2>¿Dónde <span>estamos?</span></h2>
-    <p>Santiago Matatlán, Oaxaca — la Capital Mundial del Mezcal.</p>
-    <div class="mapa">
-      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3818.2949354006673!2d-96.3758931!3d16.861298599999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85c0cb1ecc2fdaa1%3A0xc33b9d904fbc0a87!2sPalenque%20Gracias%20a%20Dios%20Mezcal!5e0!3m2!1ses-419!2smx!4v1780429233454!5m2!1ses-419!2smx" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa del palenque"></iframe>
+    <h2>Presentaciones</h2>
+    <div class="tamanos">
+      <div class="tamano"><strong>750 ml</strong>Botella</div>
+      <div class="tamano"><strong>375 ml</strong>Media botella</div>
     </div>
+    <p class="suave">Pregunta por precios y disponibilidad por WhatsApp.</p>
   </div>
 </section>
 
-<!-- CONTACTO -->
-<section class="contacto" id="contacto">
+<!-- CONTACTO Y UBICACIÓN -->
+<section class="centro" id="contacto">
   <div class="contenedor">
-    <h2>¿Listo para <span>visitarnos?</span></h2>
-    <p>Escríbenos y aparta tu lugar. Cupos limitados.</p>
-    <a href="https://wa.me/521XXXXXXXXXX" class="btn">📱 Reservar por WhatsApp</a>
+    <h2>Haz tu <span>pedido</span></h2>
+    <p class="suave">Escríbenos por WhatsApp o visítanos en Santiago Matatlán, Oaxaca.</p>
+    <p class="telefono">951 236 5785</p>
+    <div class="acciones">
+      <a href="https://wa.me/529512365785?text=Hola%2C%20me%20interesa%20el%20mezcal%203%20Para%20el%20ES3" class="btn">📱 Pedir por WhatsApp</a>
+      <a href="https://maps.app.goo.gl/WoAj4SfUU5f2gWY87" class="btn borde">📍 Ver ubicación</a>
+    </div>
   </div>
 </section>
 
 <footer>
-  <p>
-    <a href="https://www.instagram.com/3paraeles3mezcal/">Instagram</a>
-    <a href="https://www.tiktok.com">TikTok</a>
-  </p>
+  <p><a href="https://www.instagram.com/3paraeles3mezcal/">Instagram</a></p>
   <p>© 2025 3 Para el ES3 · Santiago Matatlán, Oaxaca</p>
+  <p>Evita el exceso. Prohibida su venta a menores de edad.</p>
 </footer>
 
 </body>
